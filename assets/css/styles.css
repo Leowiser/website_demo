@@ -1,485 +1,353 @@
+/* =========================================================
+   Tokens
+   ========================================================= */
 :root{
-  --bg:#0b0c10; --panel:#111318; --text:#e6e6e6; --muted:#a7a7a7; --accent:#59d; --max:1100px;
+  --bg:#0b0c10; --panel:#111318; --text:#e6e6e6; --muted:#a7a7a7; --accent:#59d;
+  --line: rgba(255,255,255,.14);   /* separators and rules */
+  --max:1100px;                    /* content width (nav, hero, tab card) */
+  --card-max: var(--max);          /* width of the tabbed card on the home page */
+  --page-pad: clamp(1rem, 4vw, 3rem);
+  --h1-max: 4.4rem;
+  --img-max: 320px;                /* largest width/height of figures on project pages */
+  --fig-gap: 1rem;                 /* space between figures */
 }
-*{box-sizing:border-box} html,body{margin:0}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 
-.nav{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:1rem}
-.brand{font-weight:800;text-decoration:none;color:var(--text);letter-spacing:.3px}
-.links a{color:var(--muted);text-decoration:none;margin-left:1rem}
+/* =========================================================
+   Base
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0}
+/* 112.5% = 18px at the default browser setting, but still follows the
+   visitor's own font-size setting. Change this one value to scale everything. */
+html{
+  font-size:112.5%;
+  scroll-padding-top:4.5rem;       /* anchor targets stay clear of the sticky header */
+}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:1rem;
+  line-height:1.6;
+  background:var(--bg);
+  color:var(--text);
+}
+img{max-width:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* =========================================================
+   Header / navigation (sticky on every page)
+   ========================================================= */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(11,12,16,.75);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+.nav{
+  max-width:var(--max); margin:0 auto; padding:1rem;
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+  gap:.25rem 1.5rem;
+}
+.brand{font-weight:800; text-decoration:none; color:var(--text); letter-spacing:.3px; white-space:nowrap}
+.links{display:flex; flex-wrap:wrap; gap:.25rem 1rem}
+.links a{color:var(--muted); text-decoration:none}
 .links a:hover{color:var(--text)}
-:root { --page-pad: clamp(1rem, 4vw, 3rem); }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero{
+  min-height:70vh;
+  max-width:var(--max);
+  margin:2rem auto 3rem;
+  padding:3rem var(--page-pad);
+
+  display:grid;
+  /* gutter | subtwo | portrait | gutter, so row 1 can center over both */
+  grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-items:center;
+  column-gap:clamp(.5rem, 2vw, 1.1rem);   /* small gap between subtwo and portrait */
+  text-align:center;
+}
+/* Project pages: hero only as tall as its content */
+.hero-static{min-height:auto}
+
+/* Title + sub + CTAs, centered above subtwo + portrait */
+.hero .text{
+  grid-column:2 / span 2;
+  grid-row:1;
+  display:flex; flex-direction:column; align-items:center;
+}
+.hero h1{font-size:clamp(2.2rem, 6.5vw, var(--h1-max)); line-height:1.1; margin:.25em 0}
+.sub{color:var(--muted); max-width:60ch; margin:0 0 .9rem; font-size:1.05rem}
+
+/* Second paragraph, left of the portrait */
+.subtwo{
+  color:var(--muted); font-size:1rem;
+  grid-column:2; grid-row:2;
+  text-align:right; justify-self:end;
+  margin:0; max-width:36ch;
+}
+.hero-portrait{
+  grid-column:3; grid-row:2;
+  width:clamp(120px, 18vw, 220px);
+  aspect-ratio:1/1;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,255,255,.7);
+  box-shadow:0 12px 32px rgba(0,0,0,.35);
+  pointer-events:none;
+  margin-top:1rem;
+}
+
+/* CTA row */
+.ctas{
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:clamp(.9rem, 1.4vw, 1.25rem);
+  margin-top:.75rem;
+}
+.cta{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.9rem 1.25rem;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:600;
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.cta:hover{transform:translateY(-1px); box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.cta.outline{background:transparent; color:var(--text); border:1.5px solid var(--accent); box-shadow:none}
+.cta.ghost{background:rgba(255,255,255,.04); color:var(--text); border:1px solid rgba(255,255,255,.18); box-shadow:none}
+.ctas .cta{min-width:9rem}      /* equal widths */
+.icon{width:1em; height:1em; fill:currentColor; flex:none}
+
+@media (max-width: 720px){
+  .hero{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto;
+    column-gap:0;
+    row-gap:clamp(1.25rem, 3.5vw, 3rem);
+  }
+  .hero .text{grid-column:1; grid-row:1}
+  .subtwo{grid-column:1; grid-row:2; text-align:center; justify-self:center; margin-top:.5rem}
+  .hero-portrait{grid-column:1; grid-row:3; justify-self:center; margin-top:1rem}
+}
+
+/* =========================================================
+   Tabbed card (home page)
+   ========================================================= */
+.tabcard-wrap{padding:0 0 min(10vh, 6rem)}
+.tabcard{
+  width:min(var(--card-max), calc(100% - 2rem));   /* keeps margins on small screens */
+  margin:0 auto;
+  background:var(--panel);
+  color:var(--text);
+  border-radius:18px;
+  box-shadow:0 18px 40px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+.tabcard-tabs{
+  display:flex; flex-wrap:wrap; gap:.25rem; align-items:center;
+  padding:.5rem;
+  background:rgba(255,255,255,.06);
+}
+.tabcard .tab{
+  appearance:none; background:transparent; border:0;
+  font:inherit; font-size:.9rem; font-weight:700; letter-spacing:.02em;
+  padding:1rem 1.25rem;
+  border-radius:12px;
+  color:inherit; opacity:.75;
+  cursor:pointer;
+}
+.tabcard .tab:hover{opacity:1}
+.tabcard .tab.is-active{background:#1a1d24; opacity:1; box-shadow:inset 0 -2px 0 var(--accent)}
+.tabcard-panel{
+  padding:3.25rem 3.5rem 3rem;
+  scroll-margin-top:4.5rem;          /* keeps the tab bar visible when jumping to a panel */
+}
+.tabcard-panel h2{margin:.25rem 0 .5rem; font-size:1.2rem}
+
+@media (max-width: 720px){
+  .tabcard-panel{padding:2rem 1.25rem 2.25rem}
+  .tabcard .tab{padding:.75rem 1rem}
+}
+
+/* ---- CV tables (About tab) ---- */
+.cv-section{
+  margin-top:1.75rem;
+  padding-top:1.25rem;
+  border-top:1px solid var(--line);
+}
+.cv-section:first-child{margin-top:0; padding-top:0; border-top:0}
+
+table.cv{
+  width:100%;
+  border-collapse:separate;    /* keep cells separate so the vertical rule shows */
+  border-spacing:0;
+}
+.cv-left { width:14rem; }      /* fits the longest date/label */
+.cv-sep  { width:18px; }       /* fixed gutter for the vertical rule */
+.cv-right{ width:auto; }
+
+.cv td{vertical-align:top}
+.cv td:first-child{white-space:nowrap; padding-right:1rem}            /* dates / labels */
+.cv td:nth-child(2){padding:0; border-left:2px solid var(--line)}    /* vertical rule */
+.cv td:nth-child(3){padding-left:1rem}                               /* content */
+/* Space between entries: each entry is its own <tbody> */
+.cv tbody + tbody tr:first-child td{padding-top:.9rem}
+
+/* Small screens: date above the entry instead of a squeezed 3-column table */
+@media (max-width: 600px){
+  table.cv, .cv tbody, .cv tr, .cv td{display:block; width:auto}
+  .cv colgroup, .cv td:nth-child(2), .cv td:empty{display:none}
+  .cv tbody{border-left:2px solid var(--line); padding-left:.9rem}
+  .cv tbody + tbody{margin-top:.9rem}
+  .cv tbody + tbody tr:first-child td{padding-top:0}
+  .cv td:first-child{white-space:normal; padding:0; color:var(--muted); font-size:.85rem}
+  .cv tr + tr td:first-child{margin-top:.5rem}
+  .cv td:nth-child(3){padding-left:0}
+}
+
+/* ---- Cards (Projects / Posts tabs) ---- */
+.posts-grid{
+  display:grid; gap:1.25rem;
+  grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+.card{
+  background:#171a21;                       /* a step lighter than the tab card */
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  overflow:hidden;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.card a{display:block; height:100%; color:inherit; text-decoration:none}
+.card img{width:100%; height:180px; object-fit:cover; display:block}
+.card-body{padding:1rem}
+.card h3{font-size:1.2rem; line-height:1.3; margin:.2rem 0 .5rem; transition:color .15s ease}
+.card:hover h3{color:var(--accent)}
+.card p{color:var(--muted); margin:0 0 .75rem}
+.meta{font-size:.85rem; color:var(--muted)}
+
+/* Topic pills: each topic sets its colour in --c */
+.topics{display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .45rem}
+.topic{
+  --c: var(--accent);
+  font-size:.75rem; font-weight:600; line-height:1;
+  white-space:nowrap;
+  padding:.28rem .6rem;
+  border-radius:999px;
+  color:var(--c);
+  background:color-mix(in srgb, var(--c) 15%, transparent);
+  border:1px solid color-mix(in srgb, var(--c) 45%, transparent);
+}
+.card:hover .topic{
+  background:color-mix(in srgb, var(--c) 22%, transparent);
+  border-color:color-mix(in srgb, var(--c) 65%, transparent);
+}
+.topic[data-c="cv"] { --c:#9adcff; }
+.topic[data-c="hsi"]{ --c:#9AB8FF; }
+.topic[data-c="ae"] { --c:#A79AFF; }
+.topic[data-c="nlp"]{ --c:#c6e58f; }
+.topic[data-c="rag"]{ --c:#8FE590; }
+.topic[data-c="cp"] { --c:#B3FFE1; }
+.topic[data-c="geo"]{ --c:#FFBEB3; }
+.topic[data-c="sim"]{ --c:#FFD1B3; }
+.topic[data-c="sm"] { --c:#FFE2B3; }
+
+/* =========================================================
+   Project pages
+   ========================================================= */
 .grid{
-  display: grid;
+  display:grid;
   /* gutter | content | gutter */
   grid-template-columns:
     minmax(var(--page-pad), 1fr)
     minmax(0, var(--max))
     minmax(var(--page-pad), 1fr);
-  column-gap: clamp(1rem, 3vw, 2rem);
+  column-gap:clamp(1rem, 3vw, 2rem);
 }
+.grid > *{grid-column:2}      /* every direct child sits in the content column */
 
-/* place every direct child in the middle "content" column */
-.grid > *{ grid-column: 2; }
-
-.hero{
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  min-height: 70vh;
-
-  max-width: var(--max);
-  margin: 2rem auto 3rem;
-  padding: 3rem 1rem;
-
-  display: grid;
-  /* gutters | subtwo | portrait | gutter, so row-1 can center over both */
-  grid-template-columns: minmax(0,1fr) auto auto minmax(0,1fr);
-  grid-template-rows: auto auto;
-  align-items: center;
-
-  /* smaller distance between subtwo and image */
-  column-gap: clamp(.5rem, 2vw, 1.1rem);
-  text-align: center;
-}
-
-/* Center stack (title + sub + CTAs) spanning both middle columns */
-.hero .text{
-  grid-column: 2 / span 2;     /* centered above subtwo+image */
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.hero h1{ font-size: clamp(2rem, 6vw, 4rem); line-height: 1.1; margin: .25em 0; }
-.sub{ color: var(--muted); max-width: 60ch; margin: 0 0 .9rem; }
-
-/* place the centered text in the middle column, row 1 */
-
-.hero .cta{
-  grid-column: 2;
-  grid-row: 1;
-}
-/* NEW: subtwo goes below the sub, left column */
-.subtwo{
-  color: var(--muted);
-  grid-column: 2;              /* left of the image */
-  grid-row: 2;
-  text-align: right;
-  margin: 0;                   /* keep it tight to reduce gap */
-  max-width: 36ch;
-  justify-self: end;
-}
-.hero-portrait{
-  grid-column: 3;              /* right cell */
-  grid-row: 2;
-  width: clamp(120px, 18vw, 220px);
-  aspect-ratio: 1/1;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid rgba(255,255,255,.7);
-  box-shadow: 0 12px 32px rgba(0,0,0,.35);
-  pointer-events: none;
-  margin-top: 1rem 
-}
-/* CTA row */
-.ctas{
-  display: flex;
-  gap: clamp(.9rem, 1.4vw, 1.25rem);   /* a bit more space */
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: .75rem;
-}
-
-/* Base button */
-.cta{
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .9rem 1.25rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(0,0,0,.25);
-  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-}
-.cta:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,.35) }
-
-/* Variants */
-.cta.outline{
-  background: transparent;
-  color: var(--text);
-  border: 1.5px solid var(--accent);
-  box-shadow: none;
-}
-.cta.ghost{
-  background: rgba(255,255,255,.04);
-  color: var(--text);
-  border: 1px solid rgba(255,255,255,.18);
-  box-shadow: none;
-}
-
-/* Optional: equal widths */
-.ctas .cta{ min-width: 9rem; text-align:center }
-
-
-.posts-grid{max-width:var(--max);margin:0 auto;display:grid;gap:1.25rem;padding:0 1rem 3rem;
-  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}
-.card{background:var(--panel);border-radius:16px;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.card img{width:100%;height:180px;object-fit:cover;display:block}
-.card-body{padding:1rem}
-.card h2{font-size:1.15rem;margin:.2rem 0 .5rem}
-.card p{color:var(--muted);margin:0 0 .75rem}
-.meta{font-size:.85rem;color:var(--muted)}
-
-.about{max-width:var(--max);margin:0 auto 4rem;padding:0 1rem}
-.site-footer{border-top:1px solid #1c1f27;padding:1.5rem;text-align:center;color:var(--muted)}
-
-
-/* ---- Centered tab card ---- */
-:root{
-  --banner-h: 64px;            /* banner height when shrunk */
-}
-
-
-
-/* Shrunk banner keeps your behavior; hide extras */
-.hero.is-shrink{
-  height: var(--banner-h);
-  min-height: var(--banner-h);
-  padding: 0 .75rem;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 8px 20px rgba(0,0,0,.25);
-  display: flex; align-items: center; justify-content: center; gap: .75rem;
-}
-.hero.is-shrink .sub,
-.hero.is-shrink .subtwo,
-.hero.is-shrink .ctas,
-.hero.is-shrink .hero-portrait{ display:none }
-.hero.is-shrink .hero-title{ font-size: clamp(1.1rem, 2.6vw, 1.6rem); margin:0; line-height:1.1 }
-
-
-.topics{
-  display:flex; flex-wrap:wrap; gap:.4rem;
-  margin: 0 0 .45rem;
-}
-.topic{
-  font-size:.75rem; font-weight:600;
-  padding:.28rem .6rem;
-  border-radius: 999px;
-  color: var(--accent);
-  background: rgba(85,153,221,.15);              /* subtle pill on dark bg */
-  border: 1px solid rgba(85,153,221,.35);        /* matches --accent #59d */
-  line-height: 1;
-  white-space: nowrap;
-}
-.card:hover .topic{
-  background: rgba(85,153,221,.22);
-  border-color: rgba(85,153,221,.55);
-}
-
-.topic[data-c="cv"] { color:#9adcff; border-color:#9adcff44; background:#5599DD; }
-.topic[data-c="hsi"]{ color:#9AB8FF; border-color:#9AB8FF; background:#5599DD; }
-.topic[data-c="ae"] { color:#A79AFF; border-color:#A79AFF; background:#5599DD; }
-.topic[data-c="nlp"] { color:#c6e58f; border-color:#c6e58f; background:#5599DD; }
-.topic[data-c="rag"]{ color:#8FE590; border-color:#8FE590; background:#5599DD; }
-.topic[data-c="cp"] { color:#B3FFE1; border-color:#B3FFE1; background:#5599DD; }
-.topic[data-c="geo"] { color:#FFBEB3; border-color:#FFBEB3; background:#5599DD; }
-.topic[data-c="sim"]{ color:#FFD1B3; border-color:#FFD1B3; background:#5599DD; }
-.topic[data-c="sm"] { color:#FFE2B3; border-color:#FFE2B3; background:#5599DD; }
-
-
-@media (max-width: 720px){
-  .hero{
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    column-gap: 0;
-    row-gap: clamp(1.25rem, 3.5vw, 3rem);
-  }
-  .hero .text{ grid-column:1; grid-row:1 }
-  .subtwo{ grid-column:1; grid-row:2; text-align:center; justify-self:center; margin-top:.5rem }
-  .hero-portrait{ grid-column:1; grid-row:3; margin-top:1rem }
-}
-
-/* Make this hero behave like a normal block (not sticky) */
-.hero-static{
-  position: static;          /* turn off sticky */
-  top: auto;
-  min-height: auto;
-}
-
-/* If your JS adds .is-shrink, ignore it for the static hero */
-.hero-static.is-shrink{
-  height: auto;
-  min-height: auto;
-  padding: 3rem 1rem;        /* your normal padding */
-  display: grid;             /* keep the grid layout */
-  box-shadow: none;
-  border-radius: 0;
-}
-
-/* Un-hide elements that the generic .hero.is-shrink hides */
-.hero-static.is-shrink .hero-title{ font-size: clamp(2rem, 6vw, 4rem); }
-.hero-static.is-shrink .sub,
-.hero-static.is-shrink .subtwo{ display: block; }
-.hero-static.is-shrink .ctas{ display: flex; }
-.hero-static.is-shrink .hero-portrait{ display: block; }
-
-.tabcard{
-  max-width: var(--card-max);
-  width: min(var(--card-max), calc(100% - 2rem)); /* keeps margins on small screens */
-  margin: 3rem auto;
-  background: var(--panel, #111318);
-  color: var(--text, #e7e7e7);
-  border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(0,0,0,.6);
-  overflow: hidden;
-  position: relative;  /* for stacking above the bg image overlay */
-}
-.tabcard-tabs{
-  display:flex; gap:.25rem; align-items:center; padding:.5rem  .5rem;
-  background: rgba(255,255,255,.06);
-}
-.tabcard .tab{
-  appearance:none; background:transparent; border:0;
-  padding:1rem 1.25rem; font-weight:700; letter-spacing:.02em;
-  cursor:pointer; border-radius:12px; color:inherit; opacity:.75;
-}
-.tabcard .tab:hover{ opacity:1 }
-.tabcard .tab.is-active{
-  background:#1a1d24; opacity:1; box-shadow: inset 0 -2px 0 var(--accent, #59d);
-}
-.tabcard-panel{ padding:3.25rem 3.5rem 3rem }
-.tabcard-panel h3{ margin:.25rem 0 .5rem; font-size:1.2rem }
-.tabcard-panel ul{ margin:.25rem 0 0 1.25rem }
-.tabcard-panel li{ margin:.25rem 0 }
-/* Cap every image in the content panel to 80×80, keep aspect ratio */
-/* Universal image cap inside content panels */
-
-/* Optional: lighter look for users in light mode */
-/*@media (prefers-color-scheme: light){
-  .tabcard{ background:#fff; color:#111; box-shadow:0 18px 40px rgba(0,0,0,.35) }
-  .tabcard .tab.is-active{ background:#f2f4f7; box-shadow: inset 0 -2px 0 #222 }
-}
-*/
-
-/* Full-width band with background image */
-.tabcard-wrap{
-  position: relative;
-  padding: min(10vh, 6rem) 0;       /* space above/below the card */
-  isolation: isolate;               /* ensure overlay layers behave */
-}
-
-/* Background image layer */
-.tabcard-wrap::before{
-  content:"";
-  position: absolute; inset: 0;
-  background: url("assets/img/bg-tabband.jpg") center / cover no-repeat;
-  /* Optional parallax-ish effect (less reliable on iOS):
-     background-attachment: fixed; */
-  z-index: -2;
-}
-
-/* Subtle dark overlay for contrast */
-.tabcard-wrap::after{
-  content:"";
-  position: absolute; inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,.45),
-    rgba(0,0,0,.45)
-  );
-  z-index: -1;
-}
-
-/* Make sure the card sits above overlays */
-.tabcard{ position: relative; z-index: 0; }
-:root{
-  /* tweak this to the largest width you want each image to occupy */
-  --img-max: 320px;        /* e.g. 240px, 320px, 400px */
-  --fig-gap: 1rem;         /* space between images */
-}
-
-
-/* Utility: cap image to 40×40 without cropping, keep aspect ratio */
-img.fit-20 {
-  width: auto;
-  height: auto;
-  max-width: 60px;
-  max-height: 60px;
-  display: block;      /* optional: centers with margin:0 auto */
-  margin: 0 auto;      /* remove if you don't want centering */
-}
-
-
-
-
-
-/* Your tiny thumbnail size (keeps proportions; no crop) */
-img.thumb-20{
-      width:auto;
-      height:auto;
-      max-width:120px;    /* change to 60px/100px as you like */
-      max-height:120px;
-      display:block;
-      margin:0 auto;
-    }
-
-
-.panel figure img{
-  width: auto;
-  height: auto;
-  max-width: var(--img-max);
-  max-height: var(--img-max);
-  object-fit: contain;   /* keep proportions, no crop */
-  display: block;
-  margin: 0;             /* don’t auto-center */
-}
-/* Optional: keep nav visible on scroll */
-.nav{
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(11,12,16,.75);
-  backdrop-filter: blur(6px);
-}
-
-/* New non-sticky hero that sits under the header */
-.page-hero{
-  position: relative;
-  max-width: var(--max);
-  margin: 1.25rem auto 2.5rem;
-  padding: clamp(1.5rem, 4vw, 3rem) 1rem;
-  text-align: center;
-
-  /* visual style (change image or remove if you want solid panel) */
-  background-image: url("assets/img/hero-alt.jpg");
-  background-size: cover;
-  background-position: center;
-  border-radius: 20px;
-  box-shadow: 0 10px 28px rgba(0,0,0,.35);
-  overflow: hidden;
-  isolation: isolate; /* keeps overlay effects inside */
-}
-.page-hero::before{ /* subtle overlay for readability */
-  content: "";
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, rgba(0,0,0,.20), rgba(0,0,0,.45));
-  z-index: 0;
-}
-.page-hero__title{
-  position: relative; 
-  left: 50px;
-  z-index: 1;
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  line-height: 1.1; margin: 0 0 .5rem;
-}
-.page-hero__sub{
-  position: relative; 
-  left: 50px;
-  z-index: 1;
-  max-width: 70ch; margin: 0 auto 1rem; color: var(--muted);
-}
-.page-hero .cta{ position: relative; z-index: 1; }
-
-/* Section separator (horizontal line above each section) */
-.cv-section{
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255,255,255,.14);
-}
-.cv-section:first-child{ border-top: 0; }
-
-/* Table base + shared column sizing */
-table.cv{
-  width: 100%;
-  border-collapse: separate;    /* keep cells separate so the vertical rule shows */
-  border-spacing: 0;
-}
-.cv-left { width: 14rem; }      /* <- pick a width that fits your longest date/label */
-.cv-sep  { width: 18px; }       /* fixed gutter for the vertical rule */
-.cv-right{ width: auto; }
-
-/* Cells */
-.cv td, .cv th { vertical-align: top; }
-
-/* First column (dates / labels) */
-.cv td:first-child, .cv th:first-child{
-  white-space: nowrap;
-  padding-right: 1rem;
-}
-
-/* Middle column becomes the vertical line */
-.cv td:nth-child(2), .cv th:nth-child(2){
-  padding: 0;
-  border-left: 2px solid rgba(255,255,255,.14);
-}
-
-/* Content column */
-.cv td:nth-child(3), .cv th:nth-child(3){
-  padding-left: 1rem;
-}
-
-
-/* === tidy overrides (append at end of the file) === */
-
-/* Make hero use the same side gutters as the page */
-.hero{ padding: 3rem var(--page-pad); }
-
-/* Single source of truth for figure rows */
+/* Figure rows: images left aligned, wrap on small screens */
 .fig-row{
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--fig-gap);
-  align-items: flex-start;
-  justify-content: flex-start; /* left aligned */
+  display:flex; flex-wrap:wrap;
+  gap:var(--fig-gap);
+  align-items:flex-start;
+  justify-content:flex-start;
 }
-
-/* Figure hugs its image, caption left-aligned */
 figure.figure-snug{
-  margin: 0;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
+  margin:0;
+  display:inline-flex; flex-direction:column; align-items:flex-start;
 }
-
-/* Caption never wider than the image */
-figure.figure-snug figcaption{
-  max-width: var(--img-max);
-  margin-top: .4rem;
-  font-size: .9rem;
-  color: var(--muted);
-  line-height: 1.4;
-  text-align: left;           /* ensure no leftover centering */
-  overflow-wrap: anywhere;
-}
-
-/* Universal image cap inside content panels */
 .panel figure img{
-  width: auto;
-  height: auto;
-  max-width: var(--img-max);
-  max-height: var(--img-max);
-  object-fit: contain;
-  display: block;
-  margin: 0;
+  width:auto; height:auto;
+  max-width:var(--img-max);
+  max-height:var(--img-max);
+  object-fit:contain;      /* keep proportions, no crop */
+  display:block;
+  margin:0;
+}
+.panel figcaption{
+  margin-top:.4rem;
+  font-size:.9rem;
+  color:var(--muted);
+  line-height:1.4;
+  text-align:left;
+}
+figure.figure-snug figcaption{max-width:var(--img-max); overflow-wrap:anywhere}  /* never wider than the image */
+
+/* Code, prompts and inline markers */
+code, pre, .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.85em}
+pre{
+  overflow-x:auto;         /* long lines scroll inside the box, not the page */
+  padding:1rem 1.1rem;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:12px;
+  line-height:1.5;
+}
+pre code{font-size:inherit}
+.kbd{
+  padding:.05em .4em;
+  border-radius:6px;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--line);
+  white-space:nowrap;
 }
 
-:root{
-  --base: 18px;            /* change this one value to scale everything */
-  --h1-max: 4.4rem;
+/* =========================================================
+   Impressum + footer
+   ========================================================= */
+.impressum{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:0 1rem 2rem;
+  color:var(--muted);
+  font-size:.9rem;
+}
+.impressum h2{font-size:1.2rem; color:var(--text); margin:0 0 .5rem}
+.impressum strong{color:var(--text)}
+.site-footer{
+  border-top:1px solid #1c1f27;
+  padding:1.5rem;
+  text-align:center;
+  color:var(--muted);
+  font-size:.9rem;
 }
 
-html { font-size: var(--base); }
-body { font-size: 1rem; }  /* equals --base */
-
-.hero h1 { font-size: clamp(2.2rem, 6.5vw, var(--h1-max)); }
-.sub     { font-size: 1.05rem; }
-.subtwo  { font-size: 1.0rem; }
-
-.card h2 { font-size: 1.2rem; }     /* was 1.15rem */
-
-
-
-
+/* =========================================================
+   Small screens: compact navigation
+   ========================================================= */
+@media (max-width: 480px){
+  html{scroll-padding-top:6rem}          /* header may wrap to two rows */
+  .nav{padding:.75rem 1rem; column-gap:1rem}
+  .links{gap:.25rem .75rem}
+  .links a{font-size:.9rem}
+  /* figures never wider than the screen */
+  .fig-row > figure{max-width:100%}
+  .panel figure img{max-width:100%}
+}

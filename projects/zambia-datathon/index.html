@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ZAMBIA · Zenith AI for Mapping & Browsing International Agreements on Climate Action</title>
-  <link rel="stylesheet" href="/assets/fonts/inter/inter.css">
-  <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet"> -->
-  <!-- Reuse your site-wide stylesheet if available -->
+  <title>ZAMBIA · Zenith AI for Mapping &amp; Browsing International Agreements on Climate Action</title>
+  <meta name="description" content="Leuven STAT Datathon 2025: using RAG and LLMs to summarize and compare national climate policies.">
+  <link rel="stylesheet" href="../../assets/font/Inter/inter.css">
   <link rel="stylesheet" href="../../assets/css/styles.css" />
- 
 </head>
 <body>
 
-<nav class="nav">
-  <a class="brand" href="../../">Leon Weiser</a>
-  <div class="links">
-    <a href="../../#panel-about">About</a>
-    <a href="../../#panel-posts">Posts</a>
-    <a href="../../#panel-projects">Projects</a>
-    <a href="https://github.com/Leowiser">GitHub</a>
-  </div>
-</nav>
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../../">Leon Weiser</a>
+    <div class="links">
+      <a href="../../#panel-about">About</a>
+      <a href="../../#panel-projects">Projects</a>
+      <a href="../../#panel-posts">Posts</a>
+      <a href="https://github.com/Leowiser">GitHub</a>
+    </div>
+  </nav>
+</header>
 
 <section class="hero hero-static">
   <div class="text">
-    <h1 class="hero-title">ZAMBIA — Zenith AI for Mapping & Browsing International Agreements on Climate Action</h1>
+    <h1 class="hero-title">ZAMBIA — Zenith AI for Mapping &amp; Browsing International Agreements on Climate Action</h1>
     <p class="sub">Harvesting the power of AI to bring more clarity around national climate strategies and policies.</p>
     <div class="ctas">
       <a class="cta" href="https://zambia.scaraz.dev/">App currently under reconstruction</a>
@@ -40,17 +40,13 @@
       <li>Rely on Retrieval‑Augmented Generation (RAG) to ground answers in the underlying documents.</li>
       <li>Provide concise, comparable outputs so policymakers and researchers can see similarities and differences quickly.</li>
     </ul>
-    <div>
-          <figure>
-            <img src="../../assets/img/zambia/Start_position.jpg" 
-            alt="Starting position of the APP"
-            style="max-width:100%; width:800px; height:auto;">
-            <figcaption>Country bubbles are sized according to their GDP and coloured according to their Greenhouseemission per capita.</figcaption>
-          </figure>
-    </div>
+    <figure>
+      <img src="../../assets/img/zambia/Start_position.jpg"
+           alt="Starting position of the app"
+           style="max-width:100%; width:800px; height:auto;">
+      <figcaption>Country bubbles are sized according to their GDP and coloured according to their greenhouse gas emissions per capita.</figcaption>
+    </figure>
   </section>
-
-  
 
   <section class="panel">
     <h2>Tech Stack</h2>
@@ -80,13 +76,11 @@
       <li><strong>Carbon capture</strong>: <code>Is {country} considering or already using carbon capture? Provide details.</code></li>
       <li><strong>Private renewable investment</strong>: <code>How much private investment is {country} relying on to achieve climate targets? Provide details.</code></li>
     </ul>
-    <div>
-          <figure>
-            <img src="../../assets/img/zambia/Japan_energy_subsidies.jpg" alt="Japan Energy subsidies"
-            style="max-width:100%; width:800px; height:auto;">
-            <figcaption>Example of a summary. Here Japan's strategy on energy subsidies</figcaption>
-          </figure>
-    </div>
+    <figure>
+      <img src="../../assets/img/zambia/Japan_energy_subsidies.jpg" alt="Japan energy subsidies"
+           style="max-width:100%; width:800px; height:auto;">
+      <figcaption>Example of a summary: Japan's strategy on energy subsidies.</figcaption>
+    </figure>
   </section>
 
   <section class="panel">
@@ -96,13 +90,11 @@
 - {country1}'s {selected_topic} policy: {summary1}
 - {country2}'s {selected_topic} policy: {summary2}
 What are the key differences and similarities?</code></pre>
-    <div>
-          <figure>
-            <img src="../../assets/img/zambia/Country summary.jpg" alt="Summary of a Country"
-            style="max-width:100%; width:800px; height:auto;">
-            <figcaption>Example of a comparison of the USA and Japan in their energy subsidies.</figcaption>
-          </figure>
-    </div>
+    <figure>
+      <img src="../../assets/img/zambia/Country%20summary.jpg" alt="Comparison of two countries"
+           style="max-width:100%; width:800px; height:auto;">
+      <figcaption>Example of a comparison of the USA and Japan in their energy subsidies.</figcaption>
+    </figure>
   </section>
 
   <section class="panel">
@@ -126,12 +118,10 @@ What are the key differences and similarities?</code></pre>
   </section>
 </div>
 
-<footer>
-  © <span id="year"></span> Leon Weiser
+<footer class="site-footer">
+  © <span id="year"></span> Leon Weiser · <a href="../../#impressum">Impressum</a>
 </footer>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

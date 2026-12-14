@@ -3,117 +3,116 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Thesis Summary · Exploring Unsupervised Autoencoders for Early Disease Detection</title>
-  <link rel="stylesheet" href="/assets/fonts/inter/inter.css">
-  <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet"> -->
+  <title>Community First Responder Routing Algorithm · Leon Weiser</title>
+  <meta name="description" content="Simulation of which community first responders should go directly to a cardiac arrest patient and who should fetch an AED, to maximize survival.">
+  <link rel="stylesheet" href="../../assets/font/Inter/inter.css">
   <link rel="stylesheet" href="../../assets/css/styles.css" />
-
 </head>
 <body>
 
-<nav class="nav">
-  <a class="brand" href="../../">Leon Weiser</a>
-  <div class="links">
-    <a href="../../#panel-about">About</a>
-    <a href="../../#panel-posts">Posts</a>
-    <a href="../../#panel-projects">Projects</a>
-    <a href="https://github.com/Leowiser">GitHub</a>
-  </div>
-</nav>
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../../">Leon Weiser</a>
+    <div class="links">
+      <a href="../../#panel-about">About</a>
+      <a href="../../#panel-projects">Projects</a>
+      <a href="../../#panel-posts">Posts</a>
+      <a href="https://github.com/Leowiser">GitHub</a>
+    </div>
+  </nav>
+</header>
 
 <section class="hero hero-static">
   <div class="text">
     <h1 class="hero-title">Community First Responder Routing Algorithm</h1>
     <p class="sub">Simulating which community first responders (CFRs) should go directly to the patient and who should fetch an AED, to maximize immediate survival in OHCA.</p>
     <div class="ctas">
-      <a class="cta" href="https://github.com/Leowiser/AED-Route-Optimization-MDA-Project">Code found on GitHub here.</a>
-      <a class="cta" href="https://aedleuven.de/">Algorithm can be tested here.</a>
+      <a class="cta" href="https://github.com/Leowiser/AED-Route-Optimization-MDA-Project">Code on GitHub</a>
+      <a class="cta outline" href="https://aedleuven.de/">Try the algorithm</a>
     </div>
   </div>
 </section>
 
-    <div class="grid">
-      <!-- TEXT -->
-      <section class="panel">
-        <h2>Dispatch & Candidate Sets</h2>
-        <ul>
-          <li>Build 10-min driving-distance <em>isochrones</em> around the patient: If ambulance inside continue with finding CFRs</li>
-          <li>Build 10-min walking-distance <em>isochrones</em> around the patient; CFRs inside are alert-eligible. AEDs inside the patient isochrone are pickup-eligible. A CFR may fetch an AED only if located inside <em>both</em> isochrones.</li>
-          <li>Account for availability: each CFR has a <em>decline probability</em> (≈76% day, 64% evening, 88% night); only accepters remain as candidates.</li>
-          <li>From accepters, take the 100 or 150 closest (straight-line) CFRs as the final pool. Exactly one is sent <span class="kbd">direct</span> to start CPR and one is sent <span class="kbd">via AED</span>.</li>
-        </ul>
-        <div class="fig-row">
-          <figure class="figure-snug">
-            <img src="../../assets/img/cfr/Isochrones.png" alt="Isochrones">
-            <figcaption>10-min Isochrones driving and walking distance around the patient.</figcaption>
-          </figure>
-          <figure class="figure-snug">
-            <img src="../../assets/img/cfr/Approval.png" alt="CFR Acceptance">
-            <figcaption>Accepting CFRs.</figcaption>
-          </figure>
-        </div>
-
-        <h2>Objective (Survival Function)</h2>
-        <ul>
-          <li>Survival (until first defibrillation possible) is modeled as
-            <span class="kbd">P = 0.9<sup>t<sub>CFR</sub></sup> · 0.97<sup>t<sub>CPR</sub></sup></span>,
-            where <span class="kbd">t<sub>CFR</sub></span> is time from cardiac arrest to start of CPR and <span class="kbd">t<sub>CPR</sub></span> is CPR duration before defibrillation.
-          </li>
-          <li>Defibrillation time is the earliest of: (i) CFR arriving with AED, or (ii) ambulance (“vector”) arriving with AED.</li>
-        </ul>
-
-        <h2>Assignment Logic</h2>
-        <ul>
-          <li>If the fastest <span class="kbd">direct</span> CFR and fastest <span class="kbd">via-AED</span> CFR are different, use them as is.</li>
-          <li>If the same CFR is fastest for both roles, compare three scenarios and pick the one with the highest <span class="kbd">P</span>:
-            <ol style="margin:.25rem 0 0 1.1rem">
-              <li>Fastest goes <span class="kbd">direct</span>, 2nd fastest fetches AED.</li>
-              <li>Fastest fetches AED, 2nd fastest goes <span class="kbd">direct</span>.</li>
-              <li>Fastest alone fetches AED (if optimal).</li>
-            </ol>
-          </li>
-          <li>Walking speeds approximate brisk walking (not running) to reflect building exit/navigation and to avoid degrading CPR quality.</li>
-          <li>Each scenario is simulated multiple times to reduce randomness from CFR placement.</li>
-        </ul>
-
-        <h2>Noted Limitation & Fix</h2>
-        <ul>
-          <li>When modeling AEDs as 24/7 accessible, survival sometimes <em>declines</em> because the optimizer may favor AED detours even when an ambulance is due quickly. The fix is to incorporate the ambulance ETA directly into the assignment objective (or penalize AED detours when ambulance arrival is imminent).</li>
-        </ul>
-
-        <h2>Results</h2>
-        <ul>
-          <li>Increase in survival rate flattens out around 1&percnt; CFRs.</li>
-          <li>Highest survival rate at 8pm > 8am > 2pm > 2am.</li>
-          <li>More CFRs arrive faster during the evening CFRs are in the residential neighbourhood Low decline rate.</li>
-          <li>Prioritize direct routing to the Patient.</li>
-        </ul>
-        <div class="fig-row">
-          <figure class="figure-snug">
-            <img src="../../assets/img/cfr/SurvivalRate.png" alt="Survivalrate">
-            <figcaption>Survivalrate depending on proportion of CFRs in population at different times.</figcaption>
-          </figure>
-          <figure class="figure-snug">
-            <img src="../../assets/img/cfr/0.5NormalAED.png" alt="Normal AED 0.5%">
-            <figcaption>Amount of times CFRs arrive faster than Vector given 0.5&percnt; are CFRs</figcaption>
-          </figure>
-          <figure class="figure-snug">
-            <img src="../../assets/img/cfr/2.5NormalAED.png" alt="Normal AED 0.5%">
-            <figcaption>Amount of times CFRs arrive faster than Vector given 2.5&percnt; are CFRs</figcaption>
-          </figure>
-          <figure class="figure-snug">
-            <img src="../../assets/img/cfr/Overview.png" alt="Overview of the system">
-            <figcaption>Shows a heatmap with bigger circles depending on usage. AED in green, CFRs in blue and routes in red.</figcaption>
-          </figure>
-        </div>
-
-      </section>
-
+<div class="grid">
+  <section class="panel">
+    <h2>Dispatch &amp; Candidate Sets</h2>
+    <ul>
+      <li>Build 10-min driving-distance <em>isochrones</em> around the patient: If ambulance inside continue with finding CFRs</li>
+      <li>Build 10-min walking-distance <em>isochrones</em> around the patient; CFRs inside are alert-eligible. AEDs inside the patient isochrone are pickup-eligible. A CFR may fetch an AED only if located inside <em>both</em> isochrones.</li>
+      <li>Account for availability: each CFR has a <em>decline probability</em> (≈76% day, 64% evening, 88% night); only accepters remain as candidates.</li>
+      <li>From accepters, take the 100 or 150 closest (straight-line) CFRs as the final pool. Exactly one is sent <span class="kbd">direct</span> to start CPR and one is sent <span class="kbd">via AED</span>.</li>
+    </ul>
+    <div class="fig-row">
+      <figure class="figure-snug">
+        <img src="../../assets/img/cfr/Isochrones.png" alt="Isochrones">
+        <figcaption>10-min isochrones (driving and walking distance) around the patient.</figcaption>
+      </figure>
+      <figure class="figure-snug">
+        <img src="../../assets/img/cfr/Approval.png" alt="CFR acceptance">
+        <figcaption>Accepting CFRs.</figcaption>
+      </figure>
     </div>
 
-    <footer>© <span id="year"></span> Leon Weiser</footer>
-  </div>
+    <h2>Objective (Survival Function)</h2>
+    <ul>
+      <li>Survival (until first defibrillation possible) is modeled as
+        <span class="kbd">P = 0.9<sup>t<sub>CFR</sub></sup> · 0.97<sup>t<sub>CPR</sub></sup></span>,
+        where <span class="kbd">t<sub>CFR</sub></span> is time from cardiac arrest to start of CPR and <span class="kbd">t<sub>CPR</sub></span> is CPR duration before defibrillation.
+      </li>
+      <li>Defibrillation time is the earliest of: (i) CFR arriving with AED, or (ii) ambulance (“vector”) arriving with AED.</li>
+    </ul>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <h2>Assignment Logic</h2>
+    <ul>
+      <li>If the fastest <span class="kbd">direct</span> CFR and fastest <span class="kbd">via-AED</span> CFR are different, use them as is.</li>
+      <li>If the same CFR is fastest for both roles, compare three scenarios and pick the one with the highest <span class="kbd">P</span>:
+        <ol style="margin:.25rem 0 0 1.1rem">
+          <li>Fastest goes <span class="kbd">direct</span>, 2nd fastest fetches AED.</li>
+          <li>Fastest fetches AED, 2nd fastest goes <span class="kbd">direct</span>.</li>
+          <li>Fastest alone fetches AED (if optimal).</li>
+        </ol>
+      </li>
+      <li>Walking speeds approximate brisk walking (not running) to reflect building exit/navigation and to avoid degrading CPR quality.</li>
+      <li>Each scenario is simulated multiple times to reduce randomness from CFR placement.</li>
+    </ul>
+
+    <h2>Noted Limitation &amp; Fix</h2>
+    <ul>
+      <li>When modeling AEDs as 24/7 accessible, survival sometimes <em>declines</em> because the optimizer may favor AED detours even when an ambulance is due quickly. The fix is to incorporate the ambulance ETA directly into the assignment objective (or penalize AED detours when ambulance arrival is imminent).</li>
+    </ul>
+
+    <h2>Results</h2>
+    <ul>
+      <li>The increase in survival rate flattens out at around 1&percnt; CFRs in the population.</li>
+      <li>Highest survival rate at 8pm &gt; 8am &gt; 2pm &gt; 2am.</li>
+      <li>More CFRs arrive faster in the evening: CFRs are in their residential neighbourhood and the decline rate is low.</li>
+      <li>Prioritize direct routing to the patient.</li>
+    </ul>
+    <div class="fig-row">
+      <figure class="figure-snug">
+        <img src="../../assets/img/cfr/SurvivalRate.png" alt="Survival rate">
+        <figcaption>Survival rate depending on the proportion of CFRs in the population at different times.</figcaption>
+      </figure>
+      <figure class="figure-snug">
+        <img src="../../assets/img/cfr/0.5NormalAED.png" alt="CFRs faster than vector, 0.5% CFRs">
+        <figcaption>Number of times CFRs arrive faster than the vector, given 0.5&percnt; are CFRs.</figcaption>
+      </figure>
+      <figure class="figure-snug">
+        <img src="../../assets/img/cfr/2.5NormalAED.png" alt="CFRs faster than vector, 2.5% CFRs">
+        <figcaption>Number of times CFRs arrive faster than the vector, given 2.5&percnt; are CFRs.</figcaption>
+      </figure>
+      <figure class="figure-snug">
+        <img src="../../assets/img/cfr/Overview.png" alt="Overview of the system">
+        <figcaption>Heatmap with bigger circles depending on usage. AEDs in green, CFRs in blue and routes in red.</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  © <span id="year"></span> Leon Weiser · <a href="../../#impressum">Impressum</a>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

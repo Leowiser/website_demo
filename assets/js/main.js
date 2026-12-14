@@ -1,10 +1,10 @@
 // Footer year
-(function(){
+(function () {
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
 
-// Tabs behaviour + deep links
+// Tabs on the home page + deep links (#panel-about, #panel-projects, #panel-posts)
 (function () {
   const root = document.getElementById('home-tabs');
   if (!root) return;
@@ -12,59 +12,45 @@
   const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
   const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
 
-  function activate(target) {
-    const panelId = target.startsWith('panel-') ? target : `panel-${target}`;
-    const tabId = `tab-${panelId.replace('panel-','')}`;
-
+  function activate(panel) {
     tabs.forEach(t => {
-      const on = t.id === tabId;
+      const on = t.getAttribute('aria-controls') === panel.id;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
     });
-    panels.forEach(p => p.hidden = (p.id !== panelId));
-
-    if (history.replaceState) history.replaceState(null, '', `#${panelId}`);
+    panels.forEach(p => { p.hidden = p !== panel; });
   }
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => activate(tab.dataset.panel));
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      activate(panel);
+      // Remember the tab in the URL (no scrolling, no extra history entry)
+      history.replaceState(null, '', '#' + panel.id);
+    });
     tab.addEventListener('keydown', (e) => {
-      const i = tabs.indexOf(tab);
-      if (e.key === 'ArrowRight') tabs[(i + 1) % tabs.length].focus();
-      if (e.key === 'ArrowLeft') tabs[(i - 1 + tabs.length) % tabs.length].focus();
-      if (e.key === 'Enter' || e.key === ' ') activate(tab.dataset.panel);
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') next = tabs[0];
+      if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); next.focus(); }
     });
   });
 
-  // Open the correct tab on load from hash or default to About
-  const fromHash = location.hash.replace('#','');
-  if (fromHash && root.querySelector(`#${fromHash}`)) activate(fromHash);
-  else activate('about');
+  // Links to #panel-… (nav, hero button, links from project pages):
+  // open that tab and scroll to it.
+  function openFromHash() {
+    const panel = document.getElementById(location.hash.slice(1));
+    if (!panel || !panels.includes(panel)) return false;
+    activate(panel);
+    panel.scrollIntoView();
+    return true;
+  }
 
-  // Respond to manual hash changes
-  window.addEventListener('hashchange', () => {
-    const id = location.hash.replace('#','');
-    if (id && root.querySelector(`#${id}`)) activate(id);
-  });
-})();
-// Shrink hero on scroll
-(function(){
-  const hero = document.getElementById('hero');
-  if (!hero) return;
-
-  let ticking = false;
-  const trigger = () => {
-    // Start shrinking after a small scroll, feel free to tune 80
-    const shouldShrink = window.scrollY > 70;
-    hero.classList.toggle('is-shrink', shouldShrink);
-    ticking = false;
-  };
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(trigger);
-      ticking = true;
-    }
-  }, { passive: true });
+  // Without a panel in the URL, show the first tab and leave the URL alone,
+  // so the page opens at the top.
+  if (!openFromHash()) activate(panels[0]);
+  window.addEventListener('hashchange', openFromHash);
 })();

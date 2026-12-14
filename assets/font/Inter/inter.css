@@ -1,7 +1,10 @@
-/* Self-hosted Inter variable font */
+/* Self-hosted Inter variable font (no requests to third parties).
+   The .woff files are Latin subsets of the .ttf files in this folder
+   (Latin, Latin Extended-A, punctuation, arrows, math symbols), made with
+   fontTools: about 210 KB instead of 900 KB each. */
 @font-face {
   font-family: 'Inter';
-  src: url('Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  src: url('Inter-latin.woff') format('woff');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -9,9 +12,8 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('Inter-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+  src: url('Inter-Italic-latin.woff') format('woff');
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
 }
-
