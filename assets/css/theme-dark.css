@@ -1,0 +1,52 @@
+/* =========================================================
+   Previous dark design (until December 2026)
+   ---------------------------------------------------------
+   Restores the old colours exactly. Load it right after styles.css:
+     index.html:                <link rel="stylesheet" href="assets/css/theme-dark.css">
+     each project's index.html: <link rel="stylesheet" href="../../assets/css/theme-dark.css">
+   ========================================================= */
+:root{
+  --bg:#0b0c10;
+  --panel:#111318;
+  --surface:#171a21;
+  --text:#e6e6e6;
+  --muted:#a7a7a7;
+
+  --accent:#59d;
+  --accent-hover:#59d;             /* the main button did not change colour on hover */
+  --on-accent:#fff;
+  --outline:#59d;
+  --rule:rgba(255,255,255,.14);
+
+  --line:rgba(255,255,255,.14);
+  --tabbar:rgba(255,255,255,.06);
+  --tab-text:var(--text);
+  --tab-focus:var(--accent);
+  --tab-active:#1a1d24;
+  --card-border:rgba(255,255,255,.06);
+  --ghost-bg:rgba(255,255,255,.04);
+  --ghost-border:rgba(255,255,255,.18);
+  --code-bg:rgba(255,255,255,.04);
+  --kbd-bg:rgba(255,255,255,.07);
+  --footer-line:#1c1f27;
+  --portrait-border:rgba(255,255,255,.7);
+  --shadow-portrait:0 12px 32px rgba(0,0,0,.35);
+  --shadow-cta:0 6px 16px rgba(0,0,0,.25);
+  --shadow-cta-hover:0 10px 24px rgba(0,0,0,.35);
+  --shadow-tabcard:0 18px 40px rgba(0,0,0,.6);
+  --shadow-card-hover:0 8px 24px rgba(0,0,0,.3);
+
+  --pill-bg:15%;  --pill-bg-hover:22%;
+  --pill-border:45%;  --pill-border-hover:65%;
+}
+
+/* Topic pills: pastel colours made for the dark background */
+.topic[data-c="cv"] { --c:#9adcff; }
+.topic[data-c="hsi"]{ --c:#9AB8FF; }
+.topic[data-c="ae"] { --c:#A79AFF; }
+.topic[data-c="nlp"]{ --c:#c6e58f; }
+.topic[data-c="rag"]{ --c:#8FE590; }
+.topic[data-c="cp"] { --c:#B3FFE1; }
+.topic[data-c="geo"]{ --c:#FFBEB3; }
+.topic[data-c="sim"]{ --c:#FFD1B3; }
+.topic[data-c="sm"] { --c:#FFE2B3; }
