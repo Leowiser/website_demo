@@ -1,13 +1,30 @@
 /* =========================================================
+   Fonts
+   Inter (body) is loaded from assets/font/Inter/inter.css.
+   Montserrat Black is used only for the name "Leon Weiser" (.brand, .wordmark).
+   Self-hosted, Latin subset. Licence: SIL OFL 1.1, see assets/font/Montserrat/OFL.txt
+   ========================================================= */
+@font-face{
+  font-family:"Montserrat";
+  src:url("../font/Montserrat/Montserrat-Black-latin.woff") format("woff");
+  font-weight:900;
+  font-style:normal;
+  font-display:swap;
+}
+
+/* =========================================================
    Tokens
    ---------------------------------------------------------
-   Colours: https://coolors.co/palette/780000-c1121f-fdf0d5-003049-669bbc
-     #FDF0D5 cream (background)   #C1121F red   #780000 dark red
-     #003049 navy                 #669BBC steel blue
+   Colours: based on https://coolors.co/palette/780000-c1121f-fdf0d5-003049-669bbc,
+   with red and navy toned down a little:
+     #FDF0D5 cream (background)   #B23A48 red    #8C2F39 dark red
+     #2F4A63 navy                 #3A6A8E blue   #669BBC steel blue
    The previous dark design is kept in theme-dark.css. To switch back, load it
    right after this file:  <link rel="stylesheet" href=".../assets/css/theme-dark.css">
    ========================================================= */
 :root{
+  --font-wordmark:"Montserrat", Inter, system-ui, sans-serif;
+
   /* Surfaces and text */
   --bg:#FDF0D5;                    /* page background */
   --panel:#FFF9EE;                 /* tabbed card */
@@ -16,15 +33,17 @@
   --muted:#5B5348;                 /* secondary text, ~6.5:1 on the background */
 
   /* Accents */
-  --accent:#C1121F;                /* links, main button, active tab */
-  --accent-hover:#780000;          /* main button on hover */
+  --accent:#B23A48;                /* links, main button, active tab */
+  --accent-hover:#8C2F39;          /* main button on hover */
   --on-accent:#FFFFFF;             /* text on the main button */
-  --outline:#003049;               /* border of the outline button */
+  --cta-blue:#3A6A8E;              /* blue button (LinkedIn) */
+  --cta-blue-hover:#2F4A63;
+  --outline:#2F4A63;               /* border of the outline button */
   --rule:#669BBC;                  /* vertical line in the CV tables */
 
   /* Lines, tints and shadows */
-  --line:rgba(0,48,73,.16);        /* separators and rules */
-  --tabbar:#003049;                /* navy strip behind the tabs */
+  --line:rgba(47,74,99,.18);       /* separators and rules */
+  --tabbar:#2F4A63;                /* navy strip behind the tabs */
   --tab-text:#FDF0D5;              /* inactive tabs on the strip */
   --tab-focus:#FDF0D5;             /* focus ring on the strip (red is too dark on navy) */
   --tab-active:var(--panel);       /* active tab merges into the card */
@@ -83,7 +102,11 @@ a{color:var(--accent)}
   display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
   gap:.25rem 1.5rem;
 }
-.brand{font-weight:800; text-decoration:none; color:var(--text); letter-spacing:.3px; white-space:nowrap}
+.brand{
+  font-family:var(--font-wordmark); font-weight:900;
+  text-transform:uppercase; letter-spacing:-.01em;
+  text-decoration:none; color:var(--text); white-space:nowrap;
+}
 .links{display:flex; flex-wrap:wrap; gap:.25rem 1rem}
 .links a{color:var(--muted); text-decoration:none}
 .links a:hover{color:var(--text)}
@@ -115,6 +138,12 @@ a{color:var(--accent)}
   display:flex; flex-direction:column; align-items:center;
 }
 .hero h1{font-size:clamp(2.2rem, 6.5vw, var(--h1-max)); line-height:1.1; margin:.25em 0}
+/* The name on the home page: heavy, wide capitals, set tight */
+.hero h1.wordmark{
+  font-family:var(--font-wordmark); font-weight:900;
+  text-transform:uppercase; letter-spacing:-.03em;
+  line-height:1;
+}
 .sub{color:var(--muted); max-width:60ch; margin:0 0 .9rem; font-size:1.05rem}
 
 /* Second paragraph, left of the portrait */
@@ -154,6 +183,8 @@ a{color:var(--accent)}
   transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 .cta:hover{transform:translateY(-1px); box-shadow:var(--shadow-cta-hover); background:var(--accent-hover)}
+.cta.blue{background:var(--cta-blue)}
+.cta.blue:hover{background:var(--cta-blue-hover)}
 .cta.outline{background:transparent; color:var(--text); border:1.5px solid var(--outline); box-shadow:none}
 .cta.ghost{background:var(--ghost-bg); color:var(--text); border:1px solid var(--ghost-border); box-shadow:none}
 .ctas .cta{min-width:9rem}      /* equal widths */
@@ -285,9 +316,9 @@ table.cv{
   border-color:color-mix(in srgb, var(--c) var(--pill-border-hover), transparent);
 }
 /* One colour family per project, as before */
-.topic[data-c="cv"],  .topic[data-c="hsi"], .topic[data-c="ae"] { --c:#003049; }   /* navy */
-.topic[data-c="nlp"], .topic[data-c="rag"], .topic[data-c="cp"] { --c:#780000; }   /* dark red */
-.topic[data-c="geo"], .topic[data-c="sim"], .topic[data-c="sm"] { --c:#C1121F; }   /* red */
+.topic[data-c="cv"],  .topic[data-c="hsi"], .topic[data-c="ae"] { --c:#2F4A63; }   /* navy */
+.topic[data-c="nlp"], .topic[data-c="rag"], .topic[data-c="cp"] { --c:#8C2F39; }   /* dark red */
+.topic[data-c="geo"], .topic[data-c="sim"], .topic[data-c="sm"] { --c:#B23A48; }   /* red */
 
 /* =========================================================
    Project pages
